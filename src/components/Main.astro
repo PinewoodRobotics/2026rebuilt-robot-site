@@ -1,0 +1,74 @@
+---
+import ImageSlide from './ImageSlide.astro';
+
+import titleMetadata from '../assets/metadata/Title.json';
+import slide1Metadata from '../assets/metadata/Slide1.json';
+---
+
+<div id="container">
+	<main class="relative isolate text-white">
+		<div class="imageSlides pointer-events-none fixed inset-0 z-0">
+			<ImageSlide metadataJson={titleMetadata} layer={2} />
+			<ImageSlide metadataJson={slide1Metadata} layer={1} />
+		</div>
+		<div id="content" class="relative z-10 flex flex-col">
+			<section data-scroll-step class="h-screen w-screen flex items-center justify-center flex-col gap-4">
+				<h1 class="text-8xl font-bold text-shadow-[0_4px_4px_rgb(0_0_0_/_0.50)] text-center">We are FRC Team 4765</h1>
+				<div class="flex flex-col gap-4 w-4/5 max-w-5xl">
+					<h3 class="text-4xl font-medium text-shadow-[0_2px_2px_rgb(0_0_0_/_0.50)] text-center">Our robot at a glance:</h3>
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-4 justify-center items-center p-4">
+						<div class="flex flex-col items-center gap-2 bg-black/50 backdrop-blur-xl p-4 rounded-lg border border-white">
+							<h2>Auto Aligned Turret and Launcher</h2>
+						</div>
+						<div class="flex flex-col items-center gap-2 bg-black/50 backdrop-blur-xl p-4 rounded-lg border border-white">
+							<h2>Trench and Bump Capable</h2>
+						</div>
+						<div class="flex flex-col items-center gap-2 bg-black/50 backdrop-blur-xl p-4 rounded-lg border border-white">
+							<h2>Skibidi Toilet</h2>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section data-scroll-step class="h-screen w-screen flex items-center justify-center">
+				<h1 class="text-8xl font-bold text-shadow-lg text-center">Skibidi Toilet</h1>
+			</section>
+		</div>
+	</main>
+</div>
+
+<script is:inline>
+	function clamp(value, min, max) {
+		return Math.min(max, Math.max(min, value));
+	}
+
+	var steps = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-step]'));
+	var layers = Array.prototype.slice.call(document.querySelectorAll('[data-image-layer]'));
+
+	function updateLayerMasks() {
+		for (var i = 0; i < layers.length; i++) {
+			var clip = 0;
+			var hasNextLayer = i < layers.length - 1;
+
+			if (hasNextLayer && steps[i]) {
+				var rect = steps[i].getBoundingClientRect();
+				clip = clamp(-rect.top / rect.height, 0, 1);
+			}
+
+			layers[i].style.setProperty('--clip-bottom', clip.toFixed(4));
+		}
+	}
+
+	var ticking = false;
+	function handleScroll() {
+		if (ticking) return;
+		ticking = true;
+		window.requestAnimationFrame(function() {
+			updateLayerMasks();
+			ticking = false;
+		});
+	}
+
+	window.addEventListener('scroll', handleScroll, { passive: true });
+	window.addEventListener('resize', updateLayerMasks);
+	updateLayerMasks();
+</script>

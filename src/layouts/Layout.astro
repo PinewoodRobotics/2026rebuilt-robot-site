@@ -1,3 +1,7 @@
+---
+import '../styles/global.css'
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,10 +10,22 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Pinewood Robotics</title>
 	</head>
 	<body>
 		<slot />
+		<script>
+			import Lenis from 'lenis';
+
+			if (!window.__lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				window.__lenis = new Lenis({
+					autoRaf: true,
+					lerp: 0.08,
+					smoothWheel: true,
+					wheelMultiplier: 0.9,
+				});
+			}
+		</script>
 	</body>
 </html>
 
@@ -17,7 +33,9 @@
 	html,
 	body {
 		margin: 0;
+		padding: 0;
 		width: 100%;
 		height: 100%;
+		background-color: #000;
 	}
 </style>

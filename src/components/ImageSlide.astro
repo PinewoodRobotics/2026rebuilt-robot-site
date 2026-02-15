@@ -1,0 +1,33 @@
+---
+const { metadataJson, layer = 1 } = Astro.props;
+
+const x = metadataJson.width
+  ? Math.max(0, Math.min(100, (metadataJson.center.x / metadataJson.width) * 100))
+  : 50;
+const y = metadataJson.height
+  ? Math.max(0, Math.min(100, (metadataJson.center.y / metadataJson.height) * 100))
+  : 50;
+---
+
+<div class="slide" data-image-layer style={`--focus-x:${x}%; --focus-y:${y}%; --layer:${layer}; --clip-bottom:0;`}>
+  <img src={metadataJson.src} alt={metadataJson.alt} />
+</div>
+
+<style>
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: var(--layer);
+    clip-path: inset(0 0 calc(var(--clip-bottom) * 100%) 0);
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus-x) var(--focus-y);
+  }
+</style>
